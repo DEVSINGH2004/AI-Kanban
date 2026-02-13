@@ -45,7 +45,7 @@ function renderTasks() {
     card.innerHTML = `
       <strong>${task.title}</strong>
       <p>${task.description}</p>
-      <button onclick="mockAIBreakdown('${task.id}')">🤖 Break with AI</button>
+      <button onclick="realAIBreakdown('${task.id}')">🤖 Break with AI</button>
       <button onclick="editTask('${task.id}')">Edit</button>
       <button onclick="deleteTask('${task.id}')">Delete</button>
     `;
@@ -107,27 +107,38 @@ function deleteTask(id) {
   renderTasks();
 }
 
-/* -----------------------------
-   MOCK AI BREAKDOWN
------------------------------- */
+//ai-breakdown feature
 
-function mockAIBreakdown(parentId) {
+async function realAIBreakdown(parentId) {
+
   const parentTask = tasks.find(t => t.id === parentId);
   if (!parentTask) return;
 
   alert("🤖 AI is thinking...");
 
-  const mockSubtasks = [
-    "Research requirements",
-    "Design solution structure",
-    "Implement core logic"
-  ];
+  const response = await fetch("http://localhost:3000/api/ai/break-task", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      title: parentTask.title,
+      description: parentTask.description
+    })
+  });
 
-  mockSubtasks.forEach(title => {
+  const data = await response.json();
+
+  if (!data.subtasks) {
+    alert("AI failed.");
+    return;
+  }
+
+  data.subtasks.forEach(sub => {
     tasks.push({
       id: Date.now().toString() + Math.random(),
-      title,
-      description: "Auto-generated subtask",
+      title: sub.title,
+      description: sub.description,
       status: parentTask.status,
       parentId: parentId
     });
@@ -136,5 +147,8 @@ function mockAIBreakdown(parentId) {
   saveTasks();
   renderTasks();
 }
+
+
+
 
 renderTasks();
