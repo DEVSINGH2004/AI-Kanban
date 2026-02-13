@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kanban MVP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Kanban Board</h1>
+
+  <div class="board">
+
+  <div class="column" data-status="tasks"
+       ondrop="drop(event)"
+       ondragover="allowDrop(event)">
+    <h2>Tasks</h2>
+    <div class="task-list"></div>
+    <button onclick="addTask('tasks')">+ Add Task</button>
+  </div>
+
+  <div class="column" data-status="inprogress"
+       ondrop="drop(event)"
+       ondragover="allowDrop(event)">
+    <h2>In Progress</h2>
+    <div class="task-list"></div>
+  </div>
+
+  <div class="column" data-status="done"
+       ondrop="drop(event)"
+       ondragover="allowDrop(event)">
+    <h2>Done</h2>
+    <div class="task-list"></div>
+  </div>
+
+</div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
